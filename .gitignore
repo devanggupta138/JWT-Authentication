@@ -1,0 +1,20 @@
+# Node Modules
+client/node_modules/
+server/node_modules/
+Architecture.txt
+
+# Environment Variables
+server/.env
+
+# Build Files
+client/dist/
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
