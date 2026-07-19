@@ -5,28 +5,43 @@ import "./Home.css";
 function Home() {
   return (
     <>
-      <Navbar/>
-      <main className="homePage">
-        <div className="home">
+      <Navbar />
 
-          <h1>JWT Authentication</h1>
-          <p>Simple Authentication System using MERN Stack</p>
+      <main className="homePage">
+        <section className="hero">
+
+          <span className="badge">MERN Authentication</span>
+
+          <h1>
+            Secure JWT
+            <br />
+            Authentication System
+          </h1>
+
+          <p>
+            A complete authentication system built with
+            MongoDB, Express.js, React and Node.js featuring
+            Email Verification, Password Reset and HTTP-Only Cookies.
+          </p>
+
+          <div className="features">
+            <span>✓ JWT Authentication</span>
+            <span>✓ Email Verification</span>
+            <span>✓ Password Reset</span>
+            <span>✓ HTTP-Only Cookies</span>
+          </div>
 
           <div className="buttons">
-            <Link to="/login">
-              <button className="loginBtn">
-                Log In
-              </button>
+            <Link to="/login" className="btn loginBtn">
+              Log In
             </Link>
 
-            <Link to="/signup">
-              <button className="signupBtn">
-                Sign Up
-              </button>
+            <Link to="/signup" className="btn signupBtn">
+              Create Account
             </Link>
           </div>
 
-        </div>
+        </section>
       </main>
     </>
   );

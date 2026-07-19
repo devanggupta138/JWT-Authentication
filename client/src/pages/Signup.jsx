@@ -1,81 +1,64 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { signup } from "../services/authService";
 import "./Signup.css";
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 
 function Signup() {
 
-    const [username, setUsername] = useState("")
-    const [email, setEmail] = useState("")
-    const [password1, setPassword1] = useState("")
-    const [password2, setPassword2] = useState("")
-    const navigate = useNavigate()
-  
-    async function signUpAPI(username,email,password){
-      const res = await fetch("http://localhost:5000/auth/signup",{
-        method : "POST",
-        headers :{
-          "Content-Type": "application/json"
-        },
-        body:JSON.stringify({
-          username : username,
-          email : email,
-          password : password, 
-        })
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password1, setPassword1] = useState("");
+  const [password2, setPassword2] = useState("");
+
+  const navigate = useNavigate();
+
+  const handleUsername = (e) => {
+    setUsername(e.target.value);
+  };
+
+  const handleEmail = (e) => {
+    setEmail(e.target.value);
+  };
+
+  const handlePassword1 = (e) => {
+    setPassword1(e.target.value);
+  };
+
+  const handlePassword2 = (e) => {
+    setPassword2(e.target.value);
+  };
+
+  const handleSignup = async (e) => {
+    e.preventDefault();
+
+    if (password1 !== password2) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    try {
+
+      const data = await signup({
+        username,
+        email,
+        password: password1,
       });
-  
-      const data = await res.json();
 
-      if (!res.ok) {
-        throw new Error(data.message);
-      }
-      
-      return data;
-      
-    }
-  
-    const handleUsername = (e)=>{
-      setUsername(e.target.value);
-    }
-    
-    const handleEmail = (e)=>{
-      setEmail(e.target.value);
-    }
-    
-    const handlePassword1 = (e)=>{
-      setPassword1(e.target.value);
-    }
-    const handlePassword2 = (e)=>{
-      setPassword2(e.target.value);
-    }
+      console.log(data);
 
-    const handleSignup = async (e) => {
-      e.preventDefault()
-      if(password1 === password2){
-        try {
-          const data = await signUpAPI(username, email, password1);
+      setUsername("");
+      setEmail("");
+      setPassword1("");
+      setPassword2("");
 
-          console.log(data);
+      navigate("/verify-email", {
+        state: { email },
+      });
 
-          setUsername("");
-          setEmail("");
-          setPassword1("");
-          setPassword2("");
-
-        } catch (error) {
-            alert(error.message);
-        }
-      }else{
-        console.log("Password mismatch");
-      }
+    } catch (error) {
+      alert(error.response?.data?.message || error.message);
     }
-
-    useEffect(() => {
-        const token = localStorage.getItem("token");
-        if (token) {
-            navigate("/dashboard");
-        }
-      }, [navigate]);
+  };
 
   return (
     <main className="signUpPage">
@@ -86,55 +69,48 @@ function Signup() {
           <p>Sign up to get started</p>
         </div>
 
-        <form onSubmit={(e)=>{
-              handleSignup(e)
-            }}>
+        <form onSubmit={handleSignup}>
 
           <input
             type="text"
-            name="username"
             value={username}
-            onChange={(e)=>{
-              handleUsername(e)
-            }}
+            onChange={handleUsername}
             placeholder="Username"
+            autoComplete="username"
             required
           />
 
           <input
-            type="text"
-            name="email"
+            type="email"
             value={email}
-            onChange={(e)=>{
-              handleEmail(e)
-            }}
+            onChange={handleEmail}
             placeholder="Email"
+            autoComplete="email"
             required
           />
 
           <input
             type="password"
-            name="password"
             value={password1}
-            onChange={(e)=>{
-              handlePassword1(e)
-            }}
+            onChange={handlePassword1}
             placeholder="Password"
+            autoComplete="new-password"
             required
           />
 
           <input
             type="password"
-            name="confirmPassword"
             value={password2}
-            onChange={(e)=>{
-              handlePassword2(e)
-            }}
-            placeholder="Re-enter Password"
+            onChange={handlePassword2}
+            placeholder="Confirm Password"
+            autoComplete="new-password"
             required
           />
 
-          <button type="submit" className="signUpBtn">
+          <button
+            type="submit"
+            className="signUpBtn"
+          >
             Create Account
           </button>
 
@@ -142,9 +118,9 @@ function Signup() {
 
         <div className="extra">
           <p>
-            Already have an account? {" "}
+            Already have an account?{" "}
             <Link className="loginLink" to="/login">
-              Log in
+              Log In
             </Link>
           </p>
         </div>

@@ -1,67 +1,49 @@
-import './Login.css'
-import { Link } from "react-router-dom";
-import { useState, useEffect } from 'react';
-import { useNavigate } from "react-router-dom";
+import "./Login.css";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { login } from "../services/authService";
+import { useAuth } from "../context/useAuth";
 
 function Login() {
+
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+
   const navigate = useNavigate();
-  const [identifier, setIdentifier] = useState("")
-  const [password, setPassword] = useState("")
+  const { refreshUser } = useAuth();
 
-  async function loginAPI(identifier,password){
-    const res = await fetch("http://localhost:5000/auth/login",{
-      method : "POST",
-      headers :{
-        "Content-Type": "application/json"
-      },
-      body:JSON.stringify({
-        identifier : identifier,
-        password : password, 
-      })
-    });
-
-    const data = await res.json();
-
-    if (!res.ok) {
-      alert(data.message);
-      return;
-    }
-
-    return data;
-    
-  }
-
-  const handleIdentifier = (e)=>{
-    let text = e.target.value;
-    setIdentifier(text);
-  }
-  
-  const handlePassword = (e)=>{
-    let pass = e.target.value;
-    setPassword(pass);
-  }
-
-  const handleLogin = async (e) => {
-    e.preventDefault();
-
-    const data = await loginAPI(identifier, password);
-
-    if (!data) return;
-
-    localStorage.setItem("token", data.token);
-
-    setIdentifier("");
-    setPassword("");
-
-    navigate("/dashboard");
+  const handleIdentifier = (e) => {
+    setIdentifier(e.target.value);
   };
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) {
+  const handlePassword = (e) => {
+    setPassword(e.target.value);
+  };
+
+  const handleLogin = async (e) => {
+
+    e.preventDefault();
+
+    try {
+
+        const data = await login({
+            identifier,
+            password,
+        });
+
+        console.log(data);
+
+        await refreshUser();
+
+        setIdentifier("");
+        setPassword("");
+
         navigate("/dashboard");
+
+    } catch (error) {
+        alert(error.response?.data?.message || error.message);
     }
-  }, [navigate]);
+  };
 
   return (
     <main className="logInPage">
@@ -72,47 +54,54 @@ function Login() {
           <p>Login to your account</p>
         </div>
 
-        <form onSubmit={(e)=>{
-          handleLogin(e)
-        }}>
+        <form onSubmit={handleLogin}>
+
           <input
-            id="username"
-            name="username"
             type="text"
             value={identifier}
-            onChange={(e)=>{
-              handleIdentifier(e)
-            }}
-            placeholder="Username or email "
+            onChange={handleIdentifier}
+            placeholder="Username or Email"
+            autoComplete="username"
             required
           />
 
           <input
-            id="password"
-            name="password"
             type="password"
             value={password}
-            onChange={(e)=>{
-              handlePassword(e)
-            }}
+            onChange={handlePassword}
             placeholder="Password"
+            autoComplete="current-password"
             required
           />
 
-          <button type="submit" className="logInBtn">
+          <button
+            type="submit"
+            className="logInBtn"
+          >
             Log In
           </button>
+
         </form>
 
         <div className="extra">
-          <a href="#">Forgot Password?</a>
+
+          <Link
+            className="forgotLink"
+            to="/forgot-password"
+          >
+            Forgot Password?
+          </Link>
 
           <p>
             Don't have an account?{" "}
-            <Link className="signupLink" to="/signup">
+            <Link
+              className="signupLink"
+              to="/signup"
+            >
               Sign Up
             </Link>
           </p>
+
         </div>
 
       </div>

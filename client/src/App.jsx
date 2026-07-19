@@ -1,22 +1,65 @@
-import Home from './pages/Home.jsx'
-import Login from './pages/Login.jsx'
-import Signup from './pages/Signup.jsx'
-import Dashboard from './pages/Dashboard.jsx'
+import {Home, Login, Signup, VerifyEmail, ForgotPassword, ResetPassword, Dashboard,} from "./pages";
 import { Routes, Route } from "react-router-dom";
-// import './App.css'
+import { useAuth } from "./context/useAuth";
+import Spinner from "./components/Spinner/Spinner";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+import PublicRoute from "./components/PublicRoute/PublicRoute";
+import './App.css'
 
 function App() {
+  const { loading } = useAuth();
+  if (loading) {
+      return <Spinner />;
+  }
 
   return (
     <>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+            path="/login"
+            element={
+                <PublicRoute>
+                    <Login />
+                </PublicRoute>
+            }
+        />
+        <Route
+            path="/signup"
+            element={
+                <PublicRoute>
+                    <Signup />
+                </PublicRoute>
+            }
+        />
+        <Route
+            path="/verify-email"
+            element={
+                <PublicRoute>
+                    <VerifyEmail />
+                </PublicRoute>
+            }
+        />
+        <Route
+            path="/forgot-password"
+            element={
+                <PublicRoute>
+                    <ForgotPassword />
+                </PublicRoute>
+            }
+        />
+        <Route path="/verify-email" element={<VerifyEmail />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/dashboard"  element={
+                                          <ProtectedRoute>
+                                              <Dashboard />
+                                          </ProtectedRoute>
+                                      }
+        />
       </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

@@ -1,77 +1,74 @@
-import { Link } from "react-router-dom";
-import Navbar from "../components/Navbar/Navbar";
-import "./Dashboard.css";
-import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth.js";
+import Navbar from '../components/Navbar/Navbar.jsx'
+import "./Dashboard.css";
 
 function Dashboard() {
-  const [user, setUser] = useState(null);
-  const navigate = useNavigate()
-  const [loading, setLoading] = useState(true);
-  
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/login");
-  };
-  
-  useEffect(()=>{
-    async function getProfile(){
-      const token = localStorage.getItem("token");
 
-      if (!token) {
-          navigate("/login");
-          return;
-      }
-      let res = await fetch("http://localhost:5000/auth/profile", {
-        headers: {
-          Authorization: `Bearer ${token}`
+    const { user, logout } = useAuth();
+
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+
+        try {
+
+            await logout();
+
+            navigate("/login");
+
+        } catch (error) {
+
+            console.log(error);
+
         }
-      })
-      if(!res.ok){
-        localStorage.removeItem("token");
-        navigate("/login");
-        return;
-      }
-      const data = await res.json();
-      setUser(data);
-      setLoading(false)
-    }
-    getProfile();
-  },[navigate])
 
-  if(loading){
-    return <h2>Loading...</h2>;
-  }
-  
+    };
 
-  return (
-    <>
-      <Navbar/>
-      <main className="dashboardPage">
-        <div className="dashboard">
+    return (
+        <>
+        <Navbar/>
 
-          <h1>Welcome {user?.username} 👋</h1>
-          <p>You have successfully logged in.</p>
+        <div className="dashboardPage">
 
-          <div className="dashboardBtns">
-            {/* <button className="profileBtn">
-              My Profile
-            </button> */}
+            <div className="dashboard">
 
-            <button className="logoutBtn"
-              onClick={handleLogout}>
-              Logout
-            </button>
-          </div>
+                <div className="dashboardHeader">
 
-          <Link className="homeLink" to="/">
-            Back to Home
-          </Link>
+                    <h1>👋 Welcome Back</h1>
+
+                    <p>JWT Authentication Dashboard</p>
+
+                </div>
+
+                <div className="statsGrid">
+
+                    <div className="statCard">
+                        <span>Username</span>
+                        <h3>{user.username}</h3>
+                    </div>
+
+                    <div className="statCard">
+                        <span>Email</span>
+                        <h3>{user.email}</h3>
+                    </div>
+
+                </div>
+
+                <button
+                    className="logoutBtn"
+                    onClick={handleLogout}
+                >
+                    Logout
+                </button>
+
+            </div>
 
         </div>
-      </main>
-    </>
-  );
+        </>
+
+    );
+
 }
 
 export default Dashboard;

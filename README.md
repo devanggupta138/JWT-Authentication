@@ -1,163 +1,168 @@
-# 🔐 Authentication using MERN Stack
+# 🔐 JWT Authentication System
 
-A full-stack authentication system built using the MERN stack. This project implements secure user authentication using JSON Web Tokens (JWT), password hashing with bcrypt, protected routes, and React frontend integration.
+A production-style Full Stack Authentication System built using the **MERN Stack**. This project implements secure user authentication with **JWT**, **HTTP-only Cookies**, **Email Verification**, **Password Reset**, and **Protected Routes** using **React Context API**.
 
 ---
 
-## 🚀 Features
+# 🚀 Features
 
 ### Authentication
-- User Signup
-- User Login
-- Password Hashing using bcrypt
-- JWT Token Generation
-- JWT Verification
-- Protected Profile API
-- Logout Functionality
 
-### Security
-- Password stored in hashed format
-- JWT Authentication
-- Protected Backend Routes
-- Invalid/Expired Token Handling
-- Redirect unauthorized users to Login
-- Redirect authenticated users to Dashboard
+* User Signup
+* User Login
+* Secure Logout
+* JWT Authentication
+* HTTP-only Cookie Authentication
 
-### Frontend
-- React Forms
-- Controlled Inputs
-- Dashboard
-- Loading State
-- Route Protection
-- Local Storage Authentication
+### Email Verification
 
----
+* OTP Verification
+* Resend OTP
+* Email Confirmation
 
-## 🛠 Tech Stack
+### Password Management
+
+* Forgot Password
+* Reset Password using OTP
+* Password Reset Success Email
 
 ### Frontend
-- React
-- React Router DOM
-- Fetch API
-- CSS
+
+* React + Vite
+* React Router DOM
+* AuthContext
+* Custom useAuth Hook
+* Protected Routes
+* Public Routes
+* Dynamic Navbar
+* Responsive Dashboard
+* Global Authentication State
 
 ### Backend
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- bcrypt
-- JSON Web Token (JWT)
-- dotenv
-- CORS
+
+* Express.js
+* MongoDB + Mongoose
+* JWT
+* bcrypt Password Hashing
+* Nodemailer
+* Cookie Parser
+* CORS Configuration
 
 ---
 
-## 📂 Folder Structure
+# 🛠 Tech Stack
 
-```
-project
+### Frontend
+
+* React
+* Vite
+* React Router DOM
+* Axios
+* CSS
+
+### Backend
+
+* Node.js
+* Express.js
+* MongoDB Atlas
+* Mongoose
+* JWT
+* bcrypt
+* Nodemailer
+* Cookie Parser
+
+---
+
+# 📂 Project Structure
+
+```text
+Authentication/
+
+├── client/
 │
-├── client
-│   ├── components
-│   ├── pages
-│   ├── App.jsx
-│   └── main.jsx
+│   ├── src/
+│   │
+│   ├── components/
+│   │   ├── Navbar/
+│   │   ├── Spinner/
+│   │   ├── ProtectedRoute/
+│   │   └── PublicRoute/
+│   │
+│   ├── context/
+│   │   ├── AuthContext.jsx
+│   │   └── useAuth.js
+│   │
+│   ├── pages/
+│   │
+│   ├── services/
+│   │
+│   └── App.jsx
 │
-├── server
-│   ├── config
-│   ├── controllers
-│   ├── middleware
-│   ├── models
-│   ├── routes
-│   ├── .env
-│   └── server.js
-│
-└── README.md
+└── server/
+    ├── config/
+    ├── controllers/
+    ├── middleware/
+    ├── models/
+    ├── routes/
+    ├── utils/
+    └── server.js
 ```
 
 ---
 
-## 🔄 Authentication Flow
+# 🔄 Authentication Flow
 
-```
-User Login
-      │
-      ▼
-POST /auth/login
-      │
-      ▼
-Find User
-      │
-      ▼
-bcrypt.compare()
-      │
-      ▼
-JWT Token Generated
-      │
-      ▼
-React Receives Token
-      │
-      ▼
-Store Token in localStorage
-      │
-      ▼
-Dashboard
-      │
-      ▼
-GET /auth/profile
-      │
-      ▼
-JWT Middleware
-      │
-      ▼
-jwt.verify()
-      │
-      ▼
-Profile Controller
-      │
-      ▼
-MongoDB
-      │
-      ▼
-User Data
+```text
+Signup
+   │
+   ▼
+Email Verification
+   │
+   ▼
+Login
+   │
+   ▼
+JWT Generated
+   │
+   ▼
+HTTP-only Cookie
+   │
+   ▼
+AuthContext
+   │
+   ▼
+Protected Routes
 ```
 
 ---
 
-## 📌 API Endpoints
+# 🔒 Security Features
 
-### Signup
-
-```
-POST /auth/signup
-```
-
-Creates a new user account.
-
----
-
-### Login
-
-```
-POST /auth/login
-```
-
-Authenticates the user and returns a JWT token.
+* JWT Authentication
+* HTTP-only Cookies
+* Password Hashing using bcrypt
+* Email Verification
+* OTP Expiration
+* Password Reset OTP
+* Protected API Routes
+* Authentication Middleware
+* Secure Logout
 
 ---
 
-### Profile
+# 📸 Pages
 
-```
-GET /auth/profile
-```
-
-Protected route that returns authenticated user details.
+* Home
+* Signup
+* Login
+* Verify Email
+* Forgot Password
+* Reset Password
+* Dashboard
 
 ---
 
-## ⚙️ Installation
+# ⚙️ Installation
 
 ### Clone Repository
 
@@ -165,86 +170,92 @@ Protected route that returns authenticated user details.
 git clone <repository-url>
 ```
 
-### Install Dependencies
-
-Client
+### Install Client
 
 ```bash
 cd client
 npm install
 ```
 
-Server
+### Install Server
 
 ```bash
-cd server
+cd ../server
 npm install
 ```
 
 ---
 
-### Environment Variables
+# 🔑 Environment Variables
 
-Create a `.env` file inside the server folder.
+Create a `.env` file inside the **server** folder.
 
 ```env
+PORT=5000
+
 MONGO_URI=your_mongodb_connection_string
+
 JWT_SECRET=your_secret_key
+
+CLIENT_URL=http://localhost:5173
+
+EMAIL_USER=your_email@gmail.com
+
+EMAIL_PASS=your_app_password
 ```
 
 ---
 
-### Start Backend
+# ▶️ Run Project
+
+### Backend
 
 ```bash
+cd server
+npm run dev
+```
+
+### Frontend
+
+```bash
+cd client
 npm run dev
 ```
 
 ---
 
-### Start Frontend
+# 📚 What I Learned
 
-```bash
-npm run dev
-```
-
----
-
-## 📚 Concepts Learned
-
-- MERN Full Stack Integration
-- MVC Architecture
-- REST APIs
-- MongoDB Atlas
-- Mongoose Models
-- Express Routing
-- Controllers
-- Middleware
-- Password Hashing
-- JWT Authentication
-- Protected Routes
-- Authentication Flow
-- Local Storage
-- React Hooks
-- Fetch API
-- Async/Await
+* React Context API
+* Custom Hooks
+* JWT Authentication
+* HTTP-only Cookies
+* React Protected Routes
+* Public Routes
+* Authentication Architecture
+* MongoDB Authentication Flow
+* Email Verification
+* Password Reset Workflow
+* Express Middleware
+* REST API Design
+* State Management
 
 ---
 
-## 🎯 Future Improvements
+# 🚀 Future Improvements
 
-- Refresh Token Authentication
-- HTTP Only Cookies
-- Forgot Password
-- OTP Verification
-- Email Verification
-- Google OAuth
-- Role Based Authentication
+* Toast Notifications
+* Form Validation
+* User Profile Page
+* Change Password
+* Remember Me
+* Refresh Token Authentication
+* Deployment (Vercel + Render)
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Devang Gupta**
 
-Built as a learning project to understand full-stack authentication using the MERN stack.
+Built using the MERN Stack.
